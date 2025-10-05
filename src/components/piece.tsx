@@ -11,10 +11,7 @@ const Svg = ({ children }: { children: React.ReactNode }) => {
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="xMidYMid meet"
         >
-            <g transform="translate(10 10) scale(0.7)">
-
-                {children}
-            </g>
+            <g transform="translate(10 10) scale(0.7)">{children}</g>
         </svg>
     );
 };
@@ -27,10 +24,10 @@ const BoardPiece = ({
     color: PieceColor;
 }) => {
     const pieceOutline =
-        color === "white" ? "fill-piece-white" : "fill-piece-black";
+        color === "white" ? "fill-piece-black" : "fill-piece-white";
 
     const pieceColor =
-        color === "white" ? "fill-piece-black" : "fill-piece-white";
+        color === "white" ? "fill-piece-white" : "fill-piece-black";
 
     if (type === "rook") {
         return (
@@ -59,8 +56,8 @@ const BoardPiece = ({
                     className={pieceOutline}
                 />
                 <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M39.1707 15.0185L30.1368 4.48187C28.8291 6.96447 27.5614 11.3461 29.3841 14.5091C28.4994 14.5879 27.6539 14.7375 27 15C22.8279 16.6743 18.25 21 16 30C15.3485 32.606 14.1759 33.854 12.7822 35.3372C11.4676 36.7364 9.95622 38.3448 8.5 41.5C5.5 48 13.5963 54.5 19.5 48.5963C22.8191 45.2772 25.7204 43.9069 28.1562 42.7566C31.662 41.1008 34.2037 39.9004 35.6393 34C36.3224 36.7523 36.0492 43.2477 29.4918 47.211C22.9344 51.1743 21.5683 59.5229 21.7049 61.9999H59C59 38.4832 55.8865 18.1648 39.1707 15.0185Z"
                     className={pieceColor}
                 />
