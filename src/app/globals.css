@@ -3,11 +3,21 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --board-white: #E8EDF9;
+  --board-black: #B7C0D8;
+  --board-active: #7B61FF;
+  --piece-white: #F4F7FA;
+  --piece-black: #34364C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-board-white: var(--board-white);
+  --color-board-black: var(--board-black);
+  --color-board-active: var(--board-active);
+  --color-piece-white: var(--piece-white);
+  --color-piece-black: var(--piece-black);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
