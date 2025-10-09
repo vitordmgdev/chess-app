@@ -1,9 +1,9 @@
 "use client";
 
 import { useBoardStore } from "~/store/board-store";
-import Board from "../_components/board";
-import { Button } from "~/_components/ui/button";
-import ThemeToggle from "~/_components/theme-toggle";
+import Board from "../components/board";
+import { Button } from "~/components/ui/button";
+import ThemeToggle from "~/components/theme-toggle";
 
 export default function Home() {
     const { setBoardSide, boardSide } = useBoardStore();

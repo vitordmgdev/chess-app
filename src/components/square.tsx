@@ -1,26 +1,26 @@
 "use client";
 
 import { useMemo, memo, useEffect, useState } from "react";
-import { Piece } from "../data/initial-board";
 import { useBoardStore } from "~/store/board-store";
-import { pieceMap } from "./board";
 import BoardPiece from "./piece";
+import { Piece } from "~/types/piece-type";
 
 interface SquareProps {
     index: number;
+    isSelected: boolean;
+    piece: Piece | undefined;
 }
 
-const Square = memo(({ index }: SquareProps) => {
+const Square = memo(({ index, isSelected = false, piece }: SquareProps) => {
     const { boardSide } = useBoardStore();
 
+    //Ordena pelo lado
     const orderIndexByBoardSide = boardSide === "white" ? index : 63 - index;
 
     const position = {
         x: orderIndexByBoardSide - Math.trunc(orderIndexByBoardSide / 8) * 8,
         y: Math.trunc(orderIndexByBoardSide / 8),
     };
-
-    const piece = pieceMap.get(`${position.x}:${position.y}`);
 
     return (
         <div
