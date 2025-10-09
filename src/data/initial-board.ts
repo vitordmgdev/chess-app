@@ -1,49 +1,323 @@
-export type PieceType = "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
+export type PieceType =
+    | "pawn"
+    | "rook"
+    | "knight"
+    | "bishop"
+    | "queen"
+    | "king";
 
 export type PieceColor = "white" | "black";
 
+export type Position = {
+    x: 0|1|2|3|4|5|6|7,
+    y: 0|1|2|3|4|5|6|7
+};
+
+export type Move = {
+    id: string,
+    from: Position,
+    to: Position,
+    moveNumber: Position,
+    capturedPiece?: PieceType,
+    promotion?: PieceType
+};
+
 export type Piece = {
-    position: string;
-    type: PieceType;
-    color: PieceColor;
+    position: Position,
+    type: PieceType,
+    color: PieceColor,
+    moveHistory: Move[]
 };
 
 export const initialBoard = [
-  // Peças pretas
-  { position: "a8", type: "rook", color: "black" },
-  { position: "b8", type: "knight", color: "black" },
-  { position: "c8", type: "bishop", color: "black" },
-  { position: "d8", type: "queen", color: "black" },
-  { position: "e8", type: "king", color: "black" },
-  { position: "f8", type: "bishop", color: "black" },
-  { position: "g8", type: "knight", color: "black" },
-  { position: "h8", type: "rook", color: "black" },
+    {
+        position: {
+            x: 0,
+            y: 7
+        },
+        type: "rook",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 1,
+            y: 7
+        },
+        type: "knight",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 2,
+            y: 7
+        },
+        type: "bishop",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 3,
+            y: 7
+        },
+        type: "queen",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 4,
+            y: 7
+        },
+        type: "king",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 5,
+            y: 7
+        },
+        type: "bishop",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 6,
+            y: 7
+        },
+        type: "knight",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 7,
+            y: 7
+        },
+        type: "rook",
+        color: "black",
+        moveHistory: [],
+    },
 
-  { position: "a7", type: "pawn", color: "black" },
-  { position: "b7", type: "pawn", color: "black" },
-  { position: "c7", type: "pawn", color: "black" },
-  { position: "d7", type: "pawn", color: "black" },
-  { position: "e7", type: "pawn", color: "black" },
-  { position: "f7", type: "pawn", color: "black" },
-  { position: "g7", type: "pawn", color: "black" },
-  { position: "h7", type: "pawn", color: "black" },
+    {
+        position: {
+            x: 0,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 1,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 2,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 3,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 4,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 5,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 6,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 7,
+            y: 6
+        },
+        type: "pawn",
+        color: "black",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 0,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 1,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 2,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 3,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 4,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 5,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 6,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 7,
+            y: 1
+        },
+        type: "pawn",
+        color: "white",
+        moveHistory: [],
+    },
 
-  // Peças brancas
-  { position: "a2", type: "pawn", color: "white" },
-  { position: "b2", type: "pawn", color: "white" },
-  { position: "c2", type: "pawn", color: "white" },
-  { position: "d2", type: "pawn", color: "white" },
-  { position: "e2", type: "pawn", color: "white" },
-  { position: "f2", type: "pawn", color: "white" },
-  { position: "g2", type: "pawn", color: "white" },
-  { position: "h2", type: "pawn", color: "white" },
-
-  { position: "a1", type: "rook", color: "white" },
-  { position: "b1", type: "knight", color: "white" },
-  { position: "c1", type: "bishop", color: "white" },
-  { position: "d1", type: "queen", color: "white" },
-  { position: "e1", type: "king", color: "white" },
-  { position: "f1", type: "bishop", color: "white" },
-  { position: "g1", type: "knight", color: "white" },
-  { position: "h1", type: "rook", color: "white" },
+    {
+        position: {
+            x: 0,
+            y: 0
+        },
+        type: "rook",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 1,
+            y: 0
+        },
+        type: "knight",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 2,
+            y: 0
+        },
+        type: "bishop",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 3,
+            y: 0
+        },
+        type: "queen",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 4,
+            y: 0
+        },
+        type: "king",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 5,
+            y: 0
+        },
+        type: "bishop",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 6,
+            y: 0
+        },
+        type: "knight",
+        color: "white",
+        moveHistory: [],
+    },
+    {
+        position: {
+            x: 7,
+            y: 0
+        },
+        type: "rook",
+        color: "white",
+        moveHistory: [],
+    },
 ] as Piece[];

@@ -5,7 +5,7 @@
   --foreground: #171717;
   --board-white: #E8EDF9;
   --board-black: #B7C0D8;
-  --board-active: #B2A7FC;
+  --board-active: #7B61FF;
   --piece-white: #F4F7FA;
   --piece-black: #34364C;
 }
@@ -21,6 +21,10 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+/* [data-piece-selected=true] {
+  @apply bg-board-active;
+} */
 
 @media (prefers-color-scheme: dark) {
   :root {
