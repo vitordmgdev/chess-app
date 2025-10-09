@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo,memo, useEffect, useState } from "react";
+import { useMemo, memo, useEffect, useState } from "react";
 import { Piece } from "../data/initial-board";
 import { useBoardStore } from "~/store/board-store";
 import { pieceMap } from "./board";
 import BoardPiece from "./piece";
 
-interface SquareProps {index: number}
+interface SquareProps {
+    index: number;
+}
 
 const Square = memo(({ index }: SquareProps) => {
     const { boardSide } = useBoardStore();
@@ -28,12 +30,12 @@ const Square = memo(({ index }: SquareProps) => {
                     : "even:bg-board-black odd:bg-board-white"
             } aspect-square relative`}
         >
-            {piece && (
-                <BoardPiece 
-                    color={piece.color}
-                    type={piece.type}
+            {
+                piece && <BoardPiece 
+                    color={piece.color} 
+                    type={piece.type} 
                 />
-            )}
+            }
         </div>
     );
 });

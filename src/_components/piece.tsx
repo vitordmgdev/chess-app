@@ -4,14 +4,14 @@ import { PieceColor, PieceType } from "../data/initial-board";
 const Svg = ({ children }: { children: React.ReactNode }) => {
     return (
         <svg
-            width="72"
-            height="72"
+            width="100%"
+            height="100%"
             viewBox="0 0 72 72"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="xMidYMid meet"
         >
-            <g transform="translate(7.2 7.2) scale(0.8)">{children}</g>
+            <g transform="translate(10 12) scale(0.7)">{children}</g>
         </svg>
     );
 };
